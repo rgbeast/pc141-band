@@ -1,0 +1,49 @@
+\subsection{Sufficient estimates for separated insertions}\label{geom}
+We give a way to check the two hypotheses without counting transitions. This also describes the uniformity they require. Shift the spectrum to have bottom zero, let $R$ now denote the unit-time transfer and $Z=\tr R^P$. Take ordered integral positions $r=(0,r_2,\ldots,r_h)$ modulo $P$ in three dimensions. In each coordinate require all the ordered differences for distinct indices, together with a single zero, to be separated by $\rho=P^{3/4}$ in circular distance. The good fraction tends to one. Indeed a difference of two distinct expressions is a nonzero integral linear form with some coefficient $\pm1$ or $\pm2$. At fixed other coordinates each residue has at most two preimages. A union bound costs $O_h((1+\rho)/P)$.
+
+For each good pattern take an occupied operator $A_r$ preserving $\xi$, and spatial translates $A_{r,x}$ on the entire fine mesh. Write
+\begin{align*}
+ C_n(r,r';x)&=Z^{-1}\tr(R^{P/2-n}A_r^*R^n A_{r',x}),\\
+ v_{ij}(r)&=\sqrt{V/Z}\,{\bf1}_{q_j-q_i=k}e^{-PE_i/4}(A_r)_{ji}.
+\end{align*}
+Assume the displayed transfer products admit the indicated absolutely convergent expansions for each fixed $n$ eventually. Choose translation characters with positive phase on the output index. Character orthogonality gives
+\[
+ d^{-3}\sum_x e^{-i\theta_k\cdot x} C_n(r,r';x)
+ =\sum_{ij}\overline{v_{ij}(r)}v_{ij}(r')e^{-n\Delta_{ij}}.
+\]
+There are $Vd^3$ fine translations. Using only integral translations in this identity would fold momenta.
+
+\paragraph{Spatial estimates.}
+For a list of positions let $R_\alpha$ be the greatest distance of any occurrence to its nearest other occurrence along coordinate $\alpha$. Assume
+\begin{equation}\label{isolate}
+ |C_n(r,r';x)|\le C_{h,n}(1+R_\alpha)^{-M}
+\end{equation}
+for the two lists $r,r'+x$ in every coordinate. In addition put $B_r=A_r R^{P/4}$ and assume the analogous estimate for
+$Z^{-1}\tr(B_{r,y_1}^*B_{r,y_2}B_{r,y_3}^*B_{r,y_4})$
+with the four translated lists at integral $y_j$. These are bounds on marked traces. In a local application the multiplier $w$ comes from applying $2^{-3M}\prod_\alpha(1-\tau_\alpha)^M$ separately to each scalar before taking products, with $\tau_\alpha$ a unit translation. Merely inserting these differences does not prove \eqref{isolate}.
+
+For fixed $r$ in one coordinate, if $R_\alpha\le u<\rho/2$ each point of the first list needs a distinct partner from the second. The partner of the second origin determines $x^\alpha$ up to $u$, costing at most $Cd(1+u)$ possibilities. Each remaining integral offset costs $C(1+u)$ choices for a given permutation. Dividing by $d$, the count is $O_h((1+u)^h)$, or at most $P^h$ without restrictions. Taking geometric means in \eqref{isolate} gives a product with exponent $M/3$ per axis. Summing on dyadic distance shells independently in the three axes gives uniformly bounded absolute row sums for the Gram matrix at $n=0$, since $M/3>h$ and $P^h\rho^{-M/3}\le1$. Hermitian symmetry gives the same column bound. Each individual rank-one summand is dominated as a quadratic form by the Gram matrix. Its norm gives the first bound of \eqref{rows}.
+
+For four lists at $R_\alpha\le u<\rho/2$, join two lists whenever they have a pair of positions within $u$. There is no isolated vertex, hence there are two distinct edges forming a forest. After specifying the involved indices, two roots have $P^2$ choices, and the two edges cost $O_h((1+u)^2)$ choices. Above the cutoff use $P^4$. The same summation gives $O_h(P^2)$ per axis. Thus for the integral Fourier sum
+\[
+ B_r(k)=V^{-1/2}\sum_y e^{-i\theta_k\cdot y}B_{r,y}
+\]
+we obtain $Z^{-1}\tr((B_r(k)^*B_r(k))^2)\le K^2$, as $V^{-2}P^6=1$. Entries $N_{ij}(r)$ are bounded by $Z^{-1/2}|B_r(k)_{ji}|^2$, since the exact sector is contained in the folded sector. The diagonal squares of $B_r(k)^*B_r(k)$ and of $B_r(k)B_r(k)^*$ are bounded in sum by this same fourth trace before normalization. This proves the row and column estimates.
+
+\paragraph{A local limit sufficient for \eqref{moments}.}
+On the diagonal $r'=r$ the matching of two lists at $R_\alpha<\rho/2$ must be the identity. Subtracting any two matched relations compares ordered differences within $2R_\alpha<\rho$. Their indices must coincide. Thus the centered displacement satisfies $|x^\alpha|\le R_\alpha$ in that case. The diagonal correlations are bounded by
+$C_{h,n}((1+|x|)^{-M}+\rho^{-M})$.
+Since $P^3\rho^{-M}\to0$, it suffices by Riemann summation to have the compact spatial limit
+\[
+ M_P^{-1}\sum_r C_n(r,r;x)\longrightarrow
+ \int\prod_{\alpha=1}^h C_{z_\alpha}(n,u)\,d\Gamma_h(z)
+ \quad\text{whenever }x\to u.
+\]
+Here $d\to\infty$, and the limit is continuous by dominated convergence. The stated convergence for moving mesh points gives uniform convergence on compact sets by compactness.
+
+One sufficient probabilistic condition for this last step is useful in a mixture. Suppose $I$ is compact metric and $z\mapsto C_z(n,u)$ is continuous. For any finite list of coordinates $(n,u)$ with converging mesh representatives suppose there exist bounded real local pair detectors $D_l(n,x)$ on a translation-invariant field, with bounds depending on the approximation level $l$ (local to this paragraph). Require two approximation properties along the refinement:
+\begin{enumerate}
+\item The limiting diagonal average at each coordinate is approximated, as $l\to\infty$, by the cutoff limit of $\E[(V^{-1}\sum_y\tau_y D_l(n,x))^h]$ over integral shifts.
+\item For $B=m^{-1}\sum_{j=1}^m\tau_{jL e_1}D_l$ viewed as a vector on that list, the successive laws in the cutoff, $L\to\infty$, $m\to\infty$, $l\to\infty$ limits converge to the law of $(C_z(n,u))$ for $z\sim\nu_0$. Assume uniform integrability of the $h$-th powers in these successive limits, for instance via bounded higher even moments.
+\end{enumerate}
+Indeed sample $h$ independent uniform integral translates of $B$ on the same field. They are conditionally independent with common conditional coordinate mean $V^{-1}\sum_y\tau_y D_l(n,x)$. The joint laws have subsequential limits by marginal tightness, with the desired products by uniform integrability and H\"older. Jensen gives $\E\prod_\alpha f(B_\alpha)\ge(\E f(B_1))^h$ for bounded continuous $f\ge0$, retained in the limit. This extends to bounded Borel functions by approximation in marginal $L^1$. Lift each coordinate vector independently by the conditional law of $z$ given that vector. The lifted law has the right marginals and obeys the required inequality on $B^h$ for every Borel set $B$. These constraints are closed among couplings with fixed marginals, by the same continuous approximation. Each prescribed product identity is closed by continuity. Compactness and the finite intersection property give one coupling for all the coordinates. These sufficient conditions isolate a limit problem for separated marks and carry no assumption that a Wilson trajectory satisfies it.

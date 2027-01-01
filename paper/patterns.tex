@@ -1,0 +1,78 @@
+\section{From a light scalar to many transitions}\label{patterns}
+We give sufficient hypotheses at a single pattern order $h\ge2$. They concern marked correlations. Once available, the proposed test itself uses only class traces. We separate these two roles because convergence of ordinary partition functions alone would supply no scalar spectral measure.
+
+\subsection{Hypotheses}
+Take physical spatial volume $V=P^3$, integral $P\to\infty$, mesh $1/d$ and fine spatial momenta $q_i\in(\mathbb Z/(Pd))^3$. A time step is $1/d$. Use the ordered tails of the given approximation (large $P$, then sufficiently large $d$ depending on $P$). A cofinal set meets every such tail. Use centered representatives for $\theta_k=2\pi k/P$. A conserved finite label $\xi_i$ may include the three spatial signs. Define
+\[
+ \mathcal E_k(T)=\{(i,j): i\in T,\ q_j-q_i=k,\ \xi_i=\xi_j,\ a<\Delta_{ij}<b\}.
+\]
+We require the following data for sequences in the frequency range under consideration. Equivalently one can work along refinements of the ordered tails, retaining any cofinal success set. Below we use convergent subnets, or ultrafilters extending those tails, to avoid a diagonal choice that loses the mesh quantifier.
+
+\paragraph{Finite amplitudes.}
+There are $M_P\ge c_h V^{h-1}$ patterns indexed by $r$ with complex amplitudes $v_{ij}(r)$ vanishing unless the momentum and label constraints hold. Uniformly on the tails assume
+\begin{equation}\label{rows}
+ \sum_r |v_{ij}(r)|^2\le C,\qquad
+ \sum_i\left(\sum_j N_{ij}(r)\right)^2,\quad
+ \sum_j\left(\sum_i N_{ij}(r)\right)^2\le K^2,\quad
+ N_{ij}(r)=|v_{ij}(r)|^2/\sqrt{\pi_i}.
+\end{equation}
+Both sums in the middle are bounded by $K^2$. Section~\ref{geom} gives sufficient spatial estimates.
+
+\paragraph{Limit of moments.}
+Let $\sigma_z$ be positive mass measures on $[0,\infty)$ indexed measurably by a probability space $(I,\nu_0)$, with $\sup_z\int e^{-m}\,d\sigma_z(m)<\infty$. Let $m_0$ be the finite infimum of the support of $\int\sigma_z\,d\nu_0(z)$. An atom at mass zero representing a massless shell is allowed. A spacetime constant is removed before defining these measures. For an integer $M=12(h+1)$ write
+\begin{align*}
+ E(m,p)&=\sqrt{m^2+|p|^2},\qquad
+ w(p)=2^{-6M}\prod_{\alpha=1}^3 |1-e^{ip_\alpha}|^{2M},\\
+ C_z(n,x)&=\int e^{ip\cdot x-nE(m,p)}
+ \frac{w(p)e^{-2E(m,p)}}{4\pi E(m,p)}\,d^3p\,d\sigma_z(m).
+\end{align*}
+At every limiting momentum $\theta$, require on each refinement with $\theta_k\to\theta$, after further refinement if needed, a single coupling $\Gamma_h$ of $h$ copies of $\nu_0$ with $\Gamma_h(B^h)\ge\nu_0(B)^h$ for all measurable $B$, such that for each fixed integer $n\ge0$,
+\begin{equation}\label{moments}
+ \frac1{M_P}\sum_{r,i,j}|v_{ij}(r)|^2 e^{-n\Delta_{ij}}
+ \longrightarrow
+ \int_{I^h}\int_{\mathbb R^3} e^{-i\theta\cdot x}
+ \prod_{\alpha=1}^h C_{z_\alpha}(n,x)\,d^3x\,d\Gamma_h(z).
+\end{equation}
+Require finite sums on the left eventually for each $n$. The moments may have different onsets. The same coupling for all $n$ matters. Independence of distant regions is unnecessary.
+
+\begin{theorem}[Exact momentum]\label{many}
+Suppose \eqref{rows} and \eqref{moments} hold uniformly in the sense above for a compact set $D$ of momenta and
+\[
+ \sqrt{h^2m_0^2+|\theta|^2}<b\qquad(\theta\in D).
+\]
+There exist $\alpha,\kappa>0$ such that eventually for every $\theta_k\in D$ and every initial set $T$ with $\pi(T)\ge1-\alpha$,
+\[
+ \#\mathcal E_k(T)\ge \kappa V^{h-1}.
+\]
+There is also a finite matching of pairs in this set whose distinct initial indices carry probability bounded below uniformly. The power bound concerns all pairs.
+\end{theorem}
+
+\begin{proof}
+After integrating over mass, the densities in the formula for $C_z$ have uniform $L^1$ and $L^\infty$ bounds. Indeed $2E\ge m+|p|$ and $w(p)$ removes the singularity at zero. Plancherel and the uniform supremum bound make the spatial product integrable since $h\ge2$. Fourier convolution identifies the right side of \eqref{moments} with the $n$-th moment of a positive finite measure on $[0,1]$. Explicitly take $p_h=\theta-\sum_{\alpha<h}p_\alpha$, integrate the $h$ densities with the $h$ mass measures, $d^3p_1\cdots d^3p_{h-1}$ and $\Gamma_h$, multiply by $(2\pi)^3$, and push forward by $\zeta=\exp(-\sum_\alpha E_\alpha)$. The convolution is continuous by the $L^2$ translation bound on two factors, so the identification holds at every $\theta$.
+
+Choose $s>m_0$ with $\sqrt{h^2s^2+|\theta|^2}<b$. The set $B=\{z:\sigma_z([0,s))>0\}$ has positive marginal probability, hence $B^h$ has positive joint probability. For any such mass tuple below $s$, start with equal momenta $\theta/h$. The total energy is below $b$. Varying two momenta in opposite directions increases the attainable energy without bound, so a nonempty open set has energy in $(a,b)$. The countably many excluded planes of the individual filters have zero measure in the free variables, also for the last momentum. Thus the moment measure charges $(e^{-b},e^{-a})$, including when $\theta=0$.
+
+Put $g(z)=(z-e^{-b})(e^{-a}-z)$. Approximate $g_+$ uniformly on $[0,1]$ by a polynomial $p$. Then $gp^2$ has positive limiting integral for sufficiently close approximation. After positive rescaling it is bounded above by the indicator of the interval on the entire real line, since $g\le0$ outside. This last sign is needed for negative finite-cutoff differences, where $e^{-\Delta_{ij}}>1$. The finite moment comparison gives a uniform lower bound $2c>0$ on the average squared amplitude inside the window. Otherwise take a refinement along which this weight tends to zero and the momenta converge in $D$. Applying the preceding argument on the further refinement in \eqref{moments} gives a contradiction.
+
+Write $\overline N$ for the pattern average restricted to the interval. Its row and column bounds follow by convexity. Removing initial indices outside $T$ costs at most $K\sqrt{\pi(T^c)}$ in the sum $\sum_{ij}\sqrt{\pi_i}\overline N_{ij}$. Choose $\alpha$ so that this is at most $c/2$. Retain a finite submatrix carrying at least $c$. Each summand is at most $C/M_P$ by \eqref{rows}, proving the count.
+
+On this finite support take an available edge of largest initial weight $\sqrt{\pi_i}$ and delete its row and column, repeating until empty. Charge each deleted edge once to its chosen row or column. Its initial weight is bounded by the chosen weight. Cauchy--Schwarz on the distinct chosen rows, then on the distinct chosen columns, bounds the retained sum by $2K\sqrt{\sum_{\rm chosen}\pi_i}$. This gives the asserted matching.
+\end{proof}
+
+\subsection{A scalar threshold test}
+\begin{corollary}\label{threshold}
+Suppose the hypotheses of Theorem~\ref{many} at zero momentum are available for $h=r+k+2$, with integers $r,k\ge0$. Take labels $g$ constant on each joint $(q,\xi)$ class. Assume that on cofinal cutoffs $1\le t\le c\log V$, $k\ge cb$, and one of $Y_n,S_n$ is at most $CV^r$, with $\epsilon_n\le1/4$. Then
+\[
+ m_0\ge b/(r+k+2).
+\]
+The same conclusion holds under a polynomial bound of that order on $J^+$ by choosing the leakage precision of Theorem~\ref{finite}.
+\end{corollary}
+\begin{proof}
+On the successful cutoffs the cold set in \eqref{cold} has probability tending to one. The finite bounds give $\#\mathcal E_0(T)\le N\le16e^2CV^{r+k}$. If $hm_0<b$, Theorem~\ref{many} requires at least $\kappa V^{r+k+1}$ there, an impossibility.
+\end{proof}
+
+More generally, on paper one may take any integer $h\ge2$ with $h-1>r+cb$ provided the marked hypotheses hold at that order. Indeed the count bound before rounding is $16e^2CV^{r+cb}$. This permits $h=\lfloor r+cb\rfloor+2$, also for real $r\ge0$.
+
+For a selected scalar with mass edge $s_*$, the same conclusion requires $s_*\ge m_0$. For example, suppose the component mass measures vary vaguely continuously, the selected component lies in the support of $\nu_0$, and the selected measure is the one at that component. Any nonnegative continuous compactly supported mass test of positive selected integral then has positive mixed integral, giving the inclusion of supports. With a centered trace and no residual zero-energy component, a shell supported at masses at least $m_0$ has energies at least $m_0$ for every smearing. These are explicit requirements for applying the criterion to YM-E2. The finite comparison alone cannot remove a zero-energy component.
+
+\input{paper/geometry}

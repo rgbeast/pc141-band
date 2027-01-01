@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{14364D}
+\definecolor{sea}{HTML}{006A69}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Finite Euclidean trace criteria for a positive scalar spectral threshold},
+pdfauthor={Grigory I. Rubtsov}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Finite Euclidean trace criteria}
+\fancyhead[R]{\small G. I. Rubtsov}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength\emergencystretch{2em}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small PREPRINT \hfill MATHEMATICAL PHYSICS \quad / \quad 1 JANUARY 2027}
+\par\noindent{\color{sea}\rule{\linewidth}{.6pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Finite Euclidean trace criteria\\[4pt] for a positive scalar spectral threshold\par}
+\vspace{12pt}
+{\large\href{https://orcid.org/0000-0002-6106-2673}{Grigory I. Rubtsov}}\\[3pt]
+{\small Institute for Nuclear Research of the Russian Academy of Sciences}
+\end{center}
+\begin{abstract}
+We bound the number of ordered transitions in one prescribed interval of energy differences using finitely many real Euclidean traces. Both states must have the same symmetry label. The initial states carry nearly all the cold thermal probability. A polynomial removes equal energies exactly and controls leakage through a determinant measured at three times. For positive transfer kernels we give a representation by a single variance on four spatial boundaries, and a second version with shorter slabs. Under explicit hypotheses on separated scalar insertions, a polynomial upper bound on this measurement at logarithmic time implies a positive scalar threshold. A free electromagnetic example shows why pressure and symmetry alone cannot give the required upper bound. The finite spectral estimates and parts of the conditional implication are verified in Lean. The upper bound for the refining Wilson family remains open.
+\end{abstract}
+
+\section{Counting transitions from thermal traces}
+A thermal trace counts states with a Boltzmann weight. To ask which transitions are available at a prescribed momentum one needs two states at a time. The large diagonal contribution of a degenerate eigenspace can obscure a small signal away from zero frequency. We give a finite test that deletes this contribution before estimating the approximation error.
+
+Consider a finite or countable list of real energies $E_i$, with eigenvectors repeated according to multiplicity. Give each index a label $g_i$ in a finite set. For a positive transfer with one step of length $1/d$, use $E_i=-d\log\lambda_i$ for each strictly positive eigenvalue $\lambda_i$. Write
+\[
+ Z_g(s)=\sum_{g_i=g}e^{-sE_i},\qquad Z(s)=\sum_g Z_g(s).
+\]
+There is at least one state. Assume the traces finite at every time used. Keep the spatial system and couplings fixed throughout each comparison. For a reference period $P>0$ and a measuring time $t\ge1$, put
+\[
+ h_0=\frac{2}{P}\log\frac{Z(P)}{Z(P/2)},\quad
+ F_i=E_i+h_0,\quad R(s)=e^{-s h_0}Z(s),\quad
+ \pi_i=\frac{e^{-PF_i}}{R(P)}.
+\]
+A common additive change of energies cancels. In fact $R(P)=R(P/2)\ge1$ since the sum of the positive numbers $e^{-PF_i/2}$ equals the sum of their squares. Set
+\begin{equation}\label{cold}
+ T=\{i:(t+1)F_i\le1\},\qquad
+ \pi(T^c)\le e^{-P/(2(t+1))}.
+\end{equation}
+For the inequality, bound one of the two factors $e^{-PF_i/2}$ outside $T$ by the right hand side and sum the other.
+
+Fix $0\le l<a<b<u$ and write $\Delta_{ij}=E_j-E_i$. Our inner count and enlarged sum are
+\[
+ N=\#\{(i,j):i\in T,\ g_i=g_j,\ a<\Delta_{ij}<b\},\qquad
+ J^+=\sum_{\substack{g_i=g_j\\l<\Delta_{ij}<u}}e^{-t(F_i+F_j)} .
+\]
+In particular $J^+$ has no initial restriction. The count concerns eigenvectors, including every allowed destination. When labels are characters of a finite abelian group, the class traces are finite Fourier transforms of traces with a symmetry insertion. A single label gives ordinary partition functions.
+
+Choose $0<\eta\le1$ with $\eta\log R(P)/P\le1$. On a time lattice require all measured lengths to be available. Define
+\[
+ U_g(j)=e^{-th_0-j\eta\log Z(P)/P}Z_g(t+j\eta),\quad
+ H_{rs}=\sum_g U_g(r)U_g(s),\quad
+ \mathcal L(p)=\sum_{r,s}[x^ry^s]p\,H_{rs}.
+\]
+The last sum uses only the monomials of the polynomial $p$. Write $q(v)=e^{-\eta v}$ and put
+\begin{align*}
+ \delta&=\tfrac14 e^{-2}\min\{q(l)-q(a),q(b)-q(u)\},&
+ \sigma&=\eta a e^{-2-u},\\
+ L(x,y)&=(q(l)x-y)/2-\delta,& U(x,y)&=(y-q(u)x)/2-\delta,\\
+ Q(x,y)&=((x-y)/\sigma)^2,& K_0&=(ue^{2+u}/a)^2.
+\end{align*}
+Use the binomial tail $B_n(s)=\sum_{j=n}^{2n}\binom{2n}{j}p^j(1-p)^{2n-j}$ with $p=(1+s)/2$, and set
+\[
+ G_n=B_n(L)B_n(U),\qquad D_0=\mathcal L(Q)=
+ \frac{H_{20}-2H_{11}+H_{02}}{\sigma^2},\qquad \epsilon_n=e^{-n\delta^2}.
+\]
+
+\begin{theorem}[Finite trace comparison]\label{finite}
+If $\epsilon_n\le1/4$, then $Y_n=\mathcal L(QG_n)$ satisfies
+\begin{equation}\label{band}
+ \boxed{\tfrac12 e^{-2-tb}N\le Y_n\le K_0 J^++\epsilon_n D_0.}
+\end{equation}
+Every equal-energy pair contributes zero. Besides the two cold traces one needs class traces at $t+j\eta$ with $0\le j\le4n+2$. The choice
+\[
+ n=\left\lceil\delta^{-2}\log(4\max\{1,D_0\})\right\rceil
+\]
+bounds the additive error by $1/4$.
+\end{theorem}
+
+\begin{proof}
+Let $z_i=e^{-tF_i}$ and $x_i=e^{-\eta F_i-\eta\log R(P)/P}=\pi_i^{\eta/P}$. Thus $0<x_i\le1$, $x_j=x_i q(\Delta_{ij})$ and $x_i\ge e^{-2}$ on $T$. Expanding the product moments gives
+\begin{equation}\label{functional}
+ \mathcal L(p)=\sum_{g_i=g_j}z_i z_j p(x_i,x_j).
+\end{equation}
+Absolute convergence follows from $R(t)<\infty$. In particular $D_0$ is twice the sum of $U_g(0)U_g(2)-U_g(1)^2$ divided by $\sigma^2$. Each determinant is a squared class weight times the conditional variance of $x_i$ under the weights $z_i$.
+
+Both affine scores lie in $[-1,1]$ on the unit square. On retained inner pairs both exceed or equal $\delta$. Outside the enlarged interval one is at most $-\delta$, even at an endpoint. For $s\le0$ each monomial of the binomial tail before its binomial coefficient is at most $(p(1-p))^n$. For $s\ge0$ the same bound holds in the complementary tail. Summing the coefficients bounds the wrong tail by $(1-s^2)^n\le e^{-ns^2}$. Thus $0\le G_n\le1$, $G_n\ge(1-\epsilon_n)^2\ge1/2$ on the retained inner pairs and $G_n\le\epsilon_n$ outside the enlarged band.
+
+On the inner pairs $x_i-x_j\ge e^{-2}(1-e^{-\eta a})\ge\sigma$, and $z_i z_j=e^{-2tF_i-t\Delta_{ij}}\ge e^{-2-tb}$. On the enlarged band $0\le x_i-x_j\le\eta u$. Apply \eqref{functional}, bounding the rejected part by the full dispersion times $\epsilon_n$. The degree bound follows by multiplication. This argument also bounds every finite subcollection of inner pairs.
+\end{proof}
+
+The three lengths used for $D_0$ refer to the class table after cold normalization. When all classes are internally degenerate the dispersion vanishes even for large multiplicities. In general $Q$ can amplify distant pairs. All results concern exact traces and give no guarantee against numerical cancellation.
+
+\section{Scope and precedents}
+Products of partition functions encode energy differences in the spectral form factor~\cite{form}. Polynomial approximation of transfer observables is used in Euclidean spectral reconstruction~\cite{bailas}. Titov~\cite{signed} studies signed time weights and precision for a one-variable spectral edge. Here the two variables permit a directed interval test with a separate exact zero on the diagonal. Both measuring times are real. The final measurement needs no stress insertion.
+
+The closest multiplicity argument we found is SYLforge's logarithmic-time test~\cite{log}. It uses products of translates and spatial differences to relate a light sector to the growth of inverse purity. We use the same general strategy of producing many transitions. Our criterion restricts their energy differences to a fixed open interval and allows exact equality of the two fine momenta. Earlier occupied-band and momentum-block estimates~\cite{occ,mom} concern translated probes and growth across output momenta. The power in Section~\ref{patterns} counts transitions at one prescribed momentum transfer. We claim no uniform improvement of the earlier criteria.
+
+\paragraph{A separation at the level of trace data.}
+For an abstract example with one label take a simple ground state at zero, a simple level at $v\in(a,b)$, and $\lceil e^{P^2}\rceil$ states at $P^{3/2}$. At $P$ and $P/2$ the high level has negligible weight, so $h_0=o(P^{-1})$. For $t=c\log P$ with $c>0$, only the transition $0\to v$ contributes to $J^+$ for large $P$, hence the adaptive reading stays bounded. In contrast the high level dominates both $Z(t)$ and $Z(2t)$, giving $\log(Z(t)^2/Z(2t))\sim P^2$. This violates the sublinear power condition on that logarithm in~\cite{log}. The example distinguishes numerical hypotheses on spectra only. No local field realization or marked limit is asserted.
+
+The application is motivated by Physics Commons YM-E2~\cite{map}. The finite comparison requires no continuum construction. Section~\ref{patterns} states the additional assumptions on marked data and the mixed and selected scalar spectra. No part of this article verifies all of those assumptions on a specified refining trajectory.
+
+\input{paper/walls}
+\input{paper/patterns}
+\input{paper/maxwell}
+\input{paper/scope}
+\input{paper/references}
+\end{document}

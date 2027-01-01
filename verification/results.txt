@@ -1,0 +1,29 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Exact two-variable expansion, sector masks and 861 rational tail checks passed
+100 unshifted spectra passed, inner pairs checked 704
+246 exact parity comparisons passed
+Single-square identity passed in exact arithmetic
+n = 2 moments 441 squares 4 variance sum / signal 0.380156
+n = 4 moments 3025 squares 9 variance sum / signal 0.339658
+Exact total momentum and oscillator windows passed on five shell sizes
+Flux comparison passed on 16 axis choices, two integral splits and three ratios
+Build completed successfully (2703 jobs).
+Modules 15, declarations 950, theorem declarations 535
+No project axioms, unsafe or partial declarations
+Axioms in the full dependency closure [propext, Classical.choice, Quot.sound]
+Checked 3 dependencies of TraceOverlap.Band.single_threshold
+Checked 1 dependencies of TraceOverlap.Band.Window.antisymmetric
+Checked 1 dependencies of TraceOverlap.Band.Window.square_degree
+Checked 2 dependencies of TraceOverlap.Band.Experiment.single_count
+Checked 2 dependencies of TraceOverlap.Band.Experiment.single_upper
+Checked 16 dependencies of TraceOverlap.Band.Experiment.bounds
+Checked 4 dependencies of TraceOverlap.Band.Experiment.finite_read
+Checked 9 dependencies of TraceOverlap.Band.threshold
+Checked 9 dependencies of TraceOverlap.Band.Raw.finite_read
+Checked 3 dependencies of TraceOverlap.Band.Raw.coordinate
+Checked 3 dependencies of TraceOverlap.Band.Experiment.finite_signal
+Checked 3 dependencies of TraceOverlap.Band.Experiment.equal_zero
+Checked 1 dependencies of TraceOverlap.Band.Experiment.three
+Checked 11 dependencies of TraceOverlap.Band.Experiment.sandwich
+Checked 10 dependencies of TraceOverlap.Band.from_broad
+Kernel replay passed

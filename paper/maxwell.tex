@@ -1,0 +1,145 @@
+\section{How many transitions survive in a free electromagnetic field?}
+The compact abelian torus partition function and its symmetries are classical~\cite{dolan}. Thermal scaling already predicts the entropy exponent $3/4$ in three spatial dimensions~\cite{cardy,boost}. The free-photon obstruction to a uniform decrease of a scale-invariant pressure profile is explicit in Remark 13.65(c) of~\cite{box}. We use this example to test a more restrictive proposal. Could the pressure bound, even with exact total momentum and unchanged fluxes, give a polynomial upper bound on transition counts? We show directly why it cannot.
+
+\subsection{A rectangular partition function}
+For one length $t$ take spatial lengths $x_1,x_2,x_3$ and
+put $V=\prod_i x_i$, $W=tV$, $\vartheta(a)=\sum_{n\in\mathbb Z}e^{-\pi a n^2}$.
+For an integer vector $k$ use $x k$ and $k/x$ componentwise.
+Define
+\[
+ \begin{split}
+  g(x)&=\frac V{\pi^2}\sum_{k\in\mathbb Z^3\setminus\{0\}}|x k|^{-4},\\
+  X(t,x)&=2\sum_i\log\vartheta(t x_i^2/V)
+       -2\sum_{k\in\mathbb Z^3\setminus\{0\}}
+                                  \log(1-e^{-2\pi t|k/x|}),\\
+  \mathcal Z(t,x)&=\exp(tg(x)+X(t,x)).
+ \end{split}
+\]
+These formulas fix the flux units so that the two flux
+sums coincide. Both sums converge normally near any positive
+lengths, also in a small complex neighborhood using the
+positive branch at the base point. Relative to the top the
+energies are the sums of
+\[
+    \frac{\pi}{V}\sum_i x_i^2(n_i^2+m_i^2),\qquad
+    2\pi\sum_{k\ne0,\ a=1,2}|k/x|\, l_{k,a},
+\]
+where $n,m$ are integer triples and the $l$ are nonnegative
+integers with finite support. Expansion gives integer
+multiplicities, a unique zero relative energy, finite counts
+in bounded intervals and infinite rank. The inverse temperature
+times the common energy correction in $\log\mathcal Z$ is $tg(x)$.
+
+\paragraph{Axis symmetry.}
+Use an auxiliary mass $m>0$ just in this calculation, writing
+$p=(t,x)$. The expression
+\[
+ F_m=\frac W{16\pi^2}
+       \sum_{j\in\mathbb Z^4\setminus\{0\}}
+        \int_0^\infty v^{-3}e^{-m^2v-|p j|^2/(4v)}\,dv
+\]
+is symmetric. Split off $j_0=0$. This part tends to $tg(x)$
+by monotone convergence, using
+$\int_0^\infty v^{-3}e^{-a^2/(4v)}dv=16/a^4$.
+For the rest apply the Gaussian Poisson formula to the three
+spatial sums. It replaces the spatial Gaussian sum by
+$(4\pi v)^{3/2} V^{-1}\sum_k e^{-4\pi^2 v|k/x|^2}$.
+For $j_0\ne0$ integrate using
+\[
+   \int_0^\infty v^{-3/2}e^{-\omega^2 v-c^2/(4v)}\,dv
+                           =2\sqrt\pi\,e^{-c\omega}/c,\qquad c>0 .
+\]
+For instance substitute $z=c/(2\sqrt v)$, then use
+$\int_0^\infty e^{-z^2-a^2/z^2}dz=(\sqrt\pi/2)e^{-2a}$.
+The last identity follows by differentiation and substitution
+$z\mapsto a/z$. Summing over both signs of $j_0$ gives
+\[
+                    -2\sum_{k\in\mathbb Z^3}
+                 \log(1-e^{-t\sqrt{m^2+4\pi^2|k/x|^2}}).
+\]
+The term $k=0$ must be retained before taking the limit.
+Consequently
+\[
+        \lim_{m\downarrow0} m^2 e^{F_m}
+          =t^{-2}\exp(tg(x))
+                           \prod_{k\ne0}(1-e^{-2\pi t|k/x|})^{-2}.
+\]
+The left side is symmetric. Apply
+$\vartheta(a)=a^{-1/2}\vartheta(1/a)$ to \emph{one} of
+the two flux triples. This gives
+\[
+          t^2\prod_i\vartheta(t x_i^2/V)^2
+                =\sqrt W\prod_{0\le i<j\le3}
+                             \vartheta(W/(p_i p_j)^2).
+\]
+Thus the partition function is symmetric. It has degree zero under simultaneous
+dilation. The bulk normalization is already fixed by the partition function.
+Monotonicity of $(\log\mathcal Z)/W$ along each axis follows
+from the power sums and nonnegative relative energies, so
+comparison with the cube of shortest side gives
+$0\le(\log\mathcal Z)/W\le C/(\min p_i)^4$.
+In particular, decreasing the time to the shortest side gives
+$X(t,x)\le CV/\min(t,x_1,x_2,x_3)^3$.
+On a cube of spatial side $P$ the first positive energy is $\pi/P$.
+Writing $x(u)=X(u,(1,1,1))$ gives $X(t,(P,P,P))=x(t/P)$.
+At fixed $t/P$ the whole thermal probability list is independent of $P$, with finite entropy by convergence at half the time, and purity strictly between zero and one. For comparison,
+\[
+          \lim_{u\downarrow0} u^3 x(u)
+                  =-2\int_{\mathbb R^3}\log(1-e^{-2\pi|z|})\,dz
+                  =\pi^2/45 .
+\]
+The theta terms are $O(1+|\log u|)$ by Poisson summation.
+For the oscillator integral expand the logarithm and use
+$u^3\sum_{k\ne0} e^{-2\pi j u|k|}\le C/j^3$, by counting
+successive maximum-norm shells and summing the geometric
+series with a quadratic weight. Thus Riemann convergence at
+each $j$ followed by dominated convergence proves the limit.
+The radial integral gives $2\sum_{j\ge1} j^{-4}/\pi^2$.
+
+\subsection{A window at each exact momentum}
+Use the oscillator momentum labels $\sum_{k,a} k l_{k,a}$ in
+integer units, and keep the six flux integers fixed in every
+transition. An additional momentum term depending only on the
+fluxes would cancel.
+\begin{theorem}\label{max}
+Let $0\le a<b$ and let $D$ be compact in the open ball of radius $b$.
+From the ground state alone, the number of final states of relative energy in $(a,b)$, unchanged flux and prescribed momentum $2\pi q/P\in D$, $q\in\mathbb Z^3$, is between $\exp(cP^{3/4})$ and $\exp(CP^{3/4})$ uniformly for all large $P$. The same bounds hold for the number of ordered transitions in that difference window from the initial list of relative energy at most $P^{-9/10}$. This list has thermal probability tending to one at time $P$.
+\end{theorem}
+\begin{proof}
+Write $\theta=2\pi q/P$. Fix $\epsilon>0$ with
+$\max(a,\sup_{v\in D}|v|)+4\epsilon<b$. Use the second polarization
+to insert a quantum of momentum $q$ when $q\ne0$. Bring its
+energy (initially zero for $q=0$) to at least $a+\epsilon$
+if necessary by adding the least number of pairs of momenta
+$\pm e_1$, still in the second polarization. This adds energy
+in steps of $4\pi/P$. The resulting energy lies strictly between
+$a$ and $b-2\epsilon$ for all sufficiently large periods.
+
+In the first polarization choose an arbitrary subset of the
+$L^3$ vectors with all three coordinates in $[L,2L)$, where
+$L=\lfloor\gamma P^{1/4}\rfloor$. Add one pair $k,-k$ for each
+selected vector. This preserves the total momentum and adds at
+most $8\pi\sqrt3 L^4/P<\epsilon$ for a sufficiently small fixed
+$\gamma>0$. Different choices give distinct occupation lists,
+even in the presence of equal energies. There are $2^{L^3}$
+choices. This proves the lower bound.
+
+Adding a fixed occupation list is injective on the entire
+state space, with the same differences on every starting state.
+Each list thus gives a matching of initial probability tending
+to one, even if restricted to $E_i\le P^{-9/10}$. Indeed
+$P E_i$ has a fixed distribution at time $P$ and the restricted
+list is finite for every $P$. On that list none of the first
+polarization modes just used was present initially, since its
+one-quantum energy is at least $2\pi L/P$. Thus all these
+matchings even have disjoint sets of destinations on the
+restricted list. The upper bound for the number of transitions
+from this list, summed over \emph{all} momenta in the window, is
+$\exp(C P^{3/4})$. Bound the total number of states up to
+$b+1$ by
+$\exp((b+1)s+X(s,(P,P,P)))$ at $s=P^{3/4}$, use the bound on $X$ above, and square.
+\end{proof}
+
+The ground probability is $e^{-x(1)}>0$ and cannot be discarded by sets of probability tending to one. With the ground energy initially set to zero, the shifted ground energy $h_0$ is $O(P^{-1})$ by the fixed-ratio law. Thus the ground state is retained for $t=O(\log P)$. At zero transfer momentum, even after requiring fixed flux, Theorem~\ref{max} forces superpolynomial growth of the readings in \eqref{band} and \eqref{sq}, since their lower bounds lose at most a power of $P$. To work with finite labels one may reduce momentum and flux modulo any finite integers. All these pairs still survive.
+
+This is a counterexample to a deduction from unmarked thermodynamics and the specified symmetry restrictions. The free Maxwell stress trace does not supply the nontrivial scalar detector of YM-E2, and the example makes no identification between integer abelian flux and $\SU$ center signs.

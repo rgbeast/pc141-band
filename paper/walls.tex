@@ -1,0 +1,74 @@
+\section{One variance on four spatial boundaries}
+Write $p^\top(x,y)=p(y,x)$ and define the antisymmetric polynomial and its reading by
+\[
+ A_n=\frac{x-y}{2\sigma}(G_n+G_n^\top),\qquad S_n=\mathcal L(A_n^2).
+\]
+
+\begin{theorem}\label{one}
+For $\epsilon_n\le1/4$,
+\begin{equation}\label{sq}
+ \tfrac1{16}e^{-2-tb} N\le S_n\le K_0J^++\epsilon_n^2D_0.
+\end{equation}
+The degree of the square is at most $8n+2$. Under the kernel assumptions below, $S_n$ is $H_{00}$ times the variance of one explicit real function.
+\end{theorem}
+\begin{proof}
+On the retained inner pairs $(G_n+G_n^\top)/2\ge1/4$. For the upper bound apply convexity of the square and exchange the two indices in \eqref{functional}. This gives $S_n\le\mathcal L(QG_n^2)$, so the leakage is squared. The pointwise upper bound on $Q$ in the wider interval is unchanged. Degrees add under multiplication. The variance identity follows below.
+\end{proof}
+
+For error at most $1/4$ take the ceiling of
+\[
+ \delta^{-2}\max\{\log4,\tfrac12\log(4\max\{1,D_0\})\}.
+\]
+For $D_0\ge4$ the required degree bound then differs from the one in Theorem~\ref{finite} by at most four after rounding. When the acceptance condition dominates, the single square can require longer times.
+
+\subsection{The positive law}
+Let the transfer $K$ on a slice with finite measure be nonnegative and self-adjoint, with a discrete positive spectrum, possibly with a kernel as an operator. Assume its powers at the positive lengths used below have strictly positive real integral kernels, and the trace conditions above hold. Let a finite abelian group $\Gamma$ act by measure-preserving transformations commuting with $K$. Here the label is the full character of this action. Write $U_\gamma f(v)=f(\gamma^{-1}v)$. Assume $m=dt/2$ and $h'=d\eta$ are positive integers. Put
+\[
+ S=e^{-th_0/2}K^m,\quad X=K^{h'}/Z(P)^{\eta/P},\qquad
+ \Pi=\frac1{|\Gamma|}\sum_\gamma U_\gamma\otimes U_{\gamma^{-1}}.
+\]
+On a joint eigenbasis $\Pi$ selects exactly equal characters. The eigenvalues of $S,X$ on the positive spectrum are $\sqrt{z_i},x_i$. Both annihilate the null space. The product operators
+$F_{rs}=(X^r S\otimes X^s S)\Pi$ are Hilbert--Schmidt, since $S$ is Hilbert--Schmidt and $X$ is a contraction. On $w=(v_1,v_2;v_1',v_2')$ their kernels are
+\[
+ F_{rs}(w)=
+ \frac{e^{-th_0}}{|\Gamma| Z(P)^{(r+s)\eta/P}}
+ \sum_\gamma K^{m+rh'}(\gamma^{-1}v_1,v_1')
+              K^{m+sh'}(\gamma v_2,v_2').
+\]
+In particular $F=F_{00}>0$ almost everywhere. Independent group averages on the two copies would instead select two trivial characters. For gauge-invariant kernels one may use the action on the gauge quotient. For example on a periodic $\SU$ slice a central sign flip across a coordinate cut commutes with the Wilson weight when performed throughout the cylinder. Moving a cut changes the representatives by a gauge transformation in the intervening strip. The three signs therefore commute with translations on invariant states.
+
+With product slice measure $dw$, define
+\[
+ d\nu=F^2\,dw/H_{00},\qquad R_{rs}=F_{rs}/F,\qquad
+ D(p)=\sum_{r,s}[x^ry^s]p\, R_{rs}.
+\]
+Taking Hilbert--Schmidt inner products gives
+\[
+ H_{00}\E_\nu[R_{rs}R_{ab}]=H_{r+a,s+b}.
+\]
+This proves normalization and square integrability without a uniform lower bound on $F$. Simultaneously swapping both copies at both ends preserves $\nu$ and takes $R_{rs}$ to $R_{sr}$ by inversion in $\Gamma$. Thus for every antisymmetric $p$,
+\begin{equation}\label{var}
+ \mathcal L(p^2)=H_{00}\operatorname{Var}_\nu D(p).
+\end{equation}
+Take $p=A_n$ to complete Theorem~\ref{one}. Only slabs through $m+(4n+1)h'$ are needed. The factor $H_{00}$ may be large. Small unnormalized variance alone is insufficient.
+
+\subsection{A sum of shorter squares}
+For even $n$ a second construction compares directly to $Y_n$. Put $b_j(p)=\binom{2n}{j}p^j(1-p)^{2n-j}$ and let $E(p)$ sum the even terms from $n$ to $2n$. For odd $j$ in this tail both neighbors occur and
+\[
+ j(2n-j)b_j^2=(j+1)(2n-j+1)b_{j-1}b_{j+1}.
+\]
+The coefficient ratio is at most four. Thus $b_j\le b_{j-1}+b_{j+1}$, even at the endpoints by continuity. It follows that $E(p)\le B_n(2p-1)\le3E(p)$.
+
+Set $p=(1+L)/2$, $q'=(1+U)/2$. For even $j,k$ from $n$ through $2n$ let
+\begin{align*}
+ f_{jk}&=p^{j/2}(1-p)^{n-j/2}(q')^{k/2}(1-q')^{n-k/2},\\
+ A_{jk}&=\frac{x-y}{2\sigma}(f_{jk}+f_{jk}^\top),\qquad
+ c_{jk}=\binom{2n}j\binom{2n}k .
+\end{align*}
+Nonnegativity of $f_{jk}$ and symmetry of $\mathcal L$ give
+$\mathcal L(Q f_{jk}^2)/2\le\mathcal L(A_{jk}^2)\le\mathcal L(Q f_{jk}^2)$
+by dropping the cross term for the lower bound and using convexity for the upper bound. Applying the even-tail comparison twice gives
+\[
+ Y_n/18\le H_{00}\sum_{j,k}c_{jk}\operatorname{Var}_\nu D(A_{jk})\le Y_n .
+\]
+Here the slabs extend only through $m+(2n+1)h'$. One may round the index of Theorem~\ref{finite} upward to the next even integer. This preserves both error requirements.
