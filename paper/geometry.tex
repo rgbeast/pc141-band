@@ -3,10 +3,10 @@ We give a way to check the two hypotheses without counting transitions. This als
 
 For each good pattern take an occupied operator $A_r$ preserving $\xi$, and spatial translates $A_{r,x}$ on the entire fine mesh. Write
 \begin{align*}
- C_n(r,r';x)&=Z^{-1}\tr(R^{P/2-n}A_r^*R^n A_{r',x}),\\
- v_{ij}(r)&=\sqrt{V/Z}\,{\bf1}_{q_j-q_i=k}e^{-PE_i/4}(A_r)_{ji}.
+ C_n(r,r';x)&=Z^{-1}\tr(R^{P-n}A_r^*R^n A_{r',x}),\\
+ v_{ij}(r)&=\sqrt{V/Z}\,{\bf1}_{q_j-q_i=k}e^{-PE_i/2}(A_r)_{ji}.
 \end{align*}
-Assume the displayed transfer products admit the indicated absolutely convergent expansions for each fixed $n$ eventually. Choose translation characters with positive phase on the output index. Character orthogonality gives
+Assume the displayed transfer products admit the indicated absolutely convergent expansions for each fixed $n$ eventually. Choose translation characters with positive phase on the output index. The thermal factor in the trace is $e^{-(P-n)E_i-nE_j}=e^{-PE_i}e^{-n\Delta_{ij}}$. Character orthogonality gives
 \[
  d^{-3}\sum_x e^{-i\theta_k\cdot x} C_n(r,r';x)
  =\sum_{ij}\overline{v_{ij}(r)}v_{ij}(r')e^{-n\Delta_{ij}}.
@@ -28,7 +28,19 @@ For four lists at $R_\alpha\le u<\rho/2$, join two lists whenever they have a pa
 \[
  B_r(k)=V^{-1/2}\sum_y e^{-i\theta_k\cdot y}B_{r,y}
 \]
-we obtain $Z^{-1}\tr((B_r(k)^*B_r(k))^2)\le K^2$, as $V^{-2}P^6=1$. Entries $N_{ij}(r)$ are bounded by $Z^{-1/2}|B_r(k)_{ji}|^2$, since the exact sector is contained in the folded sector. The diagonal squares of $B_r(k)^*B_r(k)$ and of $B_r(k)B_r(k)^*$ are bounded in sum by this same fourth trace before normalization. This proves the row and column estimates.
+we obtain $Z^{-1}\tr((B_r(k)^*B_r(k))^2)\le K^2$, as $V^{-2}P^6=1$. Write $D=B_r(k)$. Since $\pi_i=e^{-PE_i}/Z$ and the integral Fourier sum includes the entire folded sector, we have
+\[
+ N_{ij}(r)=\frac{V}{\sqrt Z}{\bf1}_{q_j-q_i=k}e^{-PE_i/2}|(A_r)_{ji}|^2
+ \le \frac{|D_{ji}|^2}{\sqrt Z}.
+\]
+Indeed $R^{P/4}$ on the right of $A_r$ supplies $e^{-PE_i/4}$ before squaring. Thus
+\[
+ \sum_j N_{ij}(r)\le Z^{-1/2}(D^*D)_{ii},\qquad
+ \sum_i N_{ij}(r)\le Z^{-1/2}(DD^*)_{jj}.
+\]
+Squaring and summing each inequality gives at most
+$Z^{-1}\tr((D^*D)^2)=Z^{-1}\tr((DD^*)^2)\le K^2$,
+since the diagonal contributes only part of the squared Hilbert--Schmidt norm. This proves both remaining bounds in \eqref{rows}.
 
 \paragraph{A local limit sufficient for \eqref{moments}.}
 On the diagonal $r'=r$ the matching of two lists at $R_\alpha<\rho/2$ must be the identity. Subtracting any two matched relations compares ordered differences within $2R_\alpha<\rho$. Their indices must coincide. Thus the centered displacement satisfies $|x^\alpha|\le R_\alpha$ in that case. The diagonal correlations are bounded by
